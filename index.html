@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doğum Günün Kutlu Olsun!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@600;700;900&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#040914;
+    --blue:#3fa9f5;
+    --blue-bright:#9cd8ff;
+    --blue-deep:#0f3a63;
+    --ice:#eaf6ff;
+    --text-soft:#c9e0f2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 600px at 50% 0%, rgba(63,169,245,0.14), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 85% 60%, rgba(63,169,245,0.08), transparent 55%),
+      radial-gradient(ellipse 700px 500px at 10% 85%, rgba(63,169,245,0.08), transparent 55%),
+      var(--bg);
+    color:var(--text-soft);
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  canvas#fx{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  .stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+  }
+  .stars span{
+    position:absolute;
+    width:2px; height:2px;
+    background:var(--blue-bright);
+    border-radius:50%;
+    opacity:.6;
+    animation:twinkle 3.4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.12; transform:scale(1);}
+    50%{opacity:.9; transform:scale(1.7);}
+  }
+
+  section{ position:relative; z-index:2; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:88vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem 1.5rem 1rem;
+  }
+
+  .ring-wrap{
+    position:relative;
+    width:220px; height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:1.6rem;
+  }
+  .ring{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:1px solid rgba(63,169,245,.35);
+  }
+  .ring.r1{ animation:spin 18s linear infinite; }
+  .ring.r2{ inset:14px; border-color:rgba(156,216,255,.25); animation:spin 26s linear infinite reverse; }
+  .ring.r2::before{
+    content:'';
+    position:absolute;
+    top:-2px; left:50%;
+    width:5px; height:5px;
+    background:var(--blue-bright);
+    border-radius:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 10px 2px var(--blue-bright);
+  }
+  @keyframes spin{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+
+  .age-number{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size:clamp(4rem, 13vw, 6.4rem);
+    line-height:1;
+    background:linear-gradient(180deg, var(--ice), var(--blue-bright) 45%, var(--blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 26px rgba(63,169,245,.55));
+  }
+
+  .name-tag{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    letter-spacing:.5em;
+    font-size:clamp(1rem, 3vw, 1.3rem);
+    text-transform:uppercase;
+    color:var(--blue-bright);
+    opacity:.9;
+    margin-bottom:1.4rem;
+    filter:drop-shadow(0 0 10px rgba(63,169,245,.4));
+  }
+
+  .greeting{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(2.2rem, 6.6vw, 4.2rem);
+    line-height:1.18;
+    background:linear-gradient(180deg, var(--ice), var(--blue-bright) 55%, var(--blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 16px rgba(63,169,245,.3));
+    margin-bottom:.6rem;
+  }
+
+  .sub{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    letter-spacing:.28em;
+    font-size:1rem;
+    text-transform:uppercase;
+    color:var(--blue-bright);
+    opacity:.85;
+    margin-top:.8rem;
+  }
+
+  .divider{
+    width:70px;
+    height:1px;
+    margin:1.8rem auto;
+    background:linear-gradient(90deg, transparent, var(--blue), transparent);
+  }
+
+  .scroll-hint{
+    position:absolute;
+    bottom:2.2rem;
+    font-family:'Poppins', sans-serif;
+    font-weight:300;
+    font-size:.75rem;
+    letter-spacing:.25em;
+    color:var(--blue-deep);
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); opacity:.5;}
+    50%{ transform:translateY(8px); opacity:1;}
+  }
+
+  /* ---------- MESSAGE ---------- */
+  .message-section{
+    min-height:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1rem 1.5rem 3rem;
+  }
+  .message-card{
+    max-width:640px;
+    text-align:center;
+    padding:3.2rem 2.4rem;
+    border:1px solid rgba(63,169,245,.28);
+    border-radius:6px;
+    position:relative;
+    background:rgba(63,169,245,0.03);
+    backdrop-filter:blur(2px);
+  }
+  .message-card::before, .message-card::after{
+    content:'✦';
+    color:var(--blue-bright);
+    font-size:1.3rem;
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    opacity:.8;
+  }
+  .message-card::before{ top:-14px; }
+  .message-card::after{ bottom:-14px; }
+  .message-text{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(1.2rem, 2.6vw, 1.55rem);
+    line-height:1.85;
+    color:var(--ice);
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    min-height:55vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:3rem 1.5rem 5rem;
+  }
+  .closing h2{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size:clamp(2.6rem, 10vw, 5.4rem);
+    letter-spacing:.03em;
+    background:linear-gradient(180deg, var(--ice), var(--blue-bright) 55%, var(--blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 22px rgba(63,169,245,.45));
+    animation:pulse-glow 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse-glow{
+    0%,100%{ filter:drop-shadow(0 0 14px rgba(63,169,245,.3)); }
+    50%{ filter:drop-shadow(0 0 32px rgba(156,216,255,.6)); }
+  }
+  .closing .sparkle{
+    margin-top:1.2rem;
+    color:var(--blue-bright);
+    font-size:1.4rem;
+    opacity:.8;
+    letter-spacing:.4em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<canvas id="fx"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ring-wrap">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="age-number">20</div>
+  </div>
+
+  <div class="name-tag">MUHAMMET</div>
+
+  <h1 class="greeting">Doğum Günün<br>Kutlu Olsun!</h1>
+  <div class="sub">✦ Bugün Senin Günün ✦</div>
+  <div class="divider"></div>
+  <div class="scroll-hint">↓ aşağı kaydır ↓</div>
+</section>
+
+<!-- MESSAGE -->
+<section class="message-section">
+  <div class="message-card">
+    <p class="message-text">
+      Her zaman mutlu ol! Yeni yaşın sana sağlık, huzur ve başarı getirsin!
+      Dilediğin her şey gönlünce olsun! Hayatında gülümsemeyi hiç eksik etme!
+      Kalbini ısıtacak insanlar ve seni gerçekten mutlu edecek anlar hep seninle olsun!
+    </p>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <h2>İYİ Kİ DOĞDUN!</h2>
+  <div class="sparkle">✦ ✦ ✦</div>
+</section>
+
+<script>
+  const starsWrap = document.getElementById('stars');
+  for(let i=0;i<90;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*3)+'s';
+    s.style.animationDuration = (2.4+Math.random()*3)+'s';
+    starsWrap.appendChild(s);
+  }
+
+  const canvas = document.getElementById('fx');
+  const ctx = canvas.getContext('2d');
+  let fxW = window.innerWidth, fxH = window.innerHeight;
+  function resize(){
+    const dpr = window.devicePixelRatio || 1;
+    const w = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth;
+    const h = (window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight;
+    fxW = w; fxH = h;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  // Mobile browsers can report incorrect viewport sizes on first paint
+  // (e.g. before the address bar settles), so re-check shortly after load.
+  window.addEventListener('load', resize);
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', resize);
+  }
+  setTimeout(resize, 300);
+  setTimeout(resize, 1000);
+
+  let particles = [];
+
+  function spawnBurst(){
+    const x = Math.random()*fxW;
+    const y = Math.random()*fxH*0.9 + fxH*0.03;
+    const count = 14 + Math.floor(Math.random()*10);
+    const blueTones = ['#9cd8ff','#3fa9f5','#eaf6ff','#1e6fa8'];
+    for(let i=0;i<count;i++){
+      const angle = (Math.PI*2*i)/count + Math.random()*0.2;
+      const speed = 1 + Math.random()*2.2;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle)*speed,
+        vy: Math.sin(angle)*speed,
+        life: 1,
+        decay: 0.012 + Math.random()*0.012,
+        size: 1 + Math.random()*2,
+        color: blueTones[Math.floor(Math.random()*blueTones.length)]
+      });
+    }
+  }
+
+  let lastBurst = 0;
+  function loop(ts){
+    ctx.clearRect(0,0,fxW,fxH);
+
+    if(ts - lastBurst > 400 + Math.random()*400){
+      spawnBurst();
+      lastBurst = ts;
+    }
+
+    particles.forEach(p=>{
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.01;
+      p.life -= p.decay;
+    });
+    particles = particles.filter(p=>p.life > 0);
+
+    particles.forEach(p=>{
+      ctx.globalAlpha = Math.max(p.life,0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      ctx.fill();
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 6;
+    });
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+</script>
+
+</body>
+</html>
